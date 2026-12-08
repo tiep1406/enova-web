@@ -1,0 +1,52 @@
+# Tên project quyết định tên volume dữ liệu. Máy đã triển khai trước đó giữ tên cũ bằng biến
+# COMPOSE_PROJECT_NAME trong .env.
+name: enova
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: solar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: solar
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:${DB_PORT:-5433}:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U solar -d solar']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URI: postgres://solar:${POSTGRES_PASSWORD}@db:5432/solar
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Thiếu PAYLOAD_SECRET trong .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SEED_ON_START: 'true'
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      LEAD_WEBHOOK_URL: ${LEAD_WEBHOOK_URL:-}
+      MEDIA_DIR: /app/media
+    volumes:
+      - media-data:/app/media
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:3000'
+    healthcheck:
+      # Lần gọi đầu tiên cũng chạy migration và nạp dữ liệu.
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 60s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db-data:
+  media-data:

@@ -1,0 +1,49 @@
+# Phần bổ sung khi chạy trên VPS. Dùng kèm file gốc:
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --no-build
+# Giới hạn CPU/RAM và hạ độ ưu tiên (cpu_shares) để không tranh tài nguyên với dự án khác trên máy.
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: '10m', max-file: '3' }
+
+services:
+  db:
+    mem_limit: 1g
+    cpus: 1.5
+    cpu_shares: 512
+    logging: *logging
+
+  web:
+    image: ${WEB_IMAGE:-enova-web:latest}
+    mem_limit: 2g
+    cpus: 2
+    cpu_shares: 512
+    volumes:
+      - next-cache:/app/.next/cache
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Thiếu DOMAIN trong .env}
+      PREVIEW_DOMAIN: ${PREVIEW_DOMAIN:-preview.localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 256m
+    cpus: 1
+    cpu_shares: 512
+    logging: *logging
+
+volumes:
+  next-cache:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,1091 @@
+{
+  "company": {
+    "name": "ENOVA",
+    "hotline": "0975 766 069",
+    "tel": "0975766069",
+    "web": "enovatech.com.vn",
+    "email": "info@enovatech.com.vn"
+  },
+  "params": {
+    "vatDien": 0.08,
+    "pr": 0.95,
+    "dayShare": 0.4,
+    "eta": 0.98,
+    "weather": 0.9,
+    "markup": 2,
+    "vatQuote": 0.08,
+    "priceGrowth": 0.015,
+    "deg2": 0.02,
+    "degN": 0.004,
+    "disc": 0.06
+  },
+  "tariff": [
+    [
+      0,
+      50,
+      1984
+    ],
+    [
+      50,
+      100,
+      2050
+    ],
+    [
+      100,
+      200,
+      2380
+    ],
+    [
+      200,
+      300,
+      2998
+    ],
+    [
+      300,
+      400,
+      3350
+    ],
+    [
+      400,
+      999999,
+      3460
+    ]
+  ],
+  "provinces": [
+    {
+      "name": "Hà Nội",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        64,
+        45,
+        61,
+        80,
+        124,
+        130,
+        133,
+        116,
+        108,
+        90,
+        82,
+        66
+      ],
+      "note": ""
+    },
+    {
+      "name": "Hải Phòng",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        66,
+        46,
+        62,
+        82,
+        126,
+        132,
+        135,
+        118,
+        110,
+        92,
+        84,
+        68
+      ],
+      "note": "Hải Phòng + Hải Dương"
+    },
+    {
+      "name": "Quảng Ninh",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        64,
+        45,
+        61,
+        80,
+        124,
+        130,
+        133,
+        116,
+        108,
+        90,
+        82,
+        66
+      ],
+      "note": ""
+    },
+    {
+      "name": "Bắc Ninh",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        64,
+        45,
+        61,
+        80,
+        123,
+        129,
+        132,
+        115,
+        107,
+        90,
+        82,
+        66
+      ],
+      "note": "Bắc Ninh + Bắc Giang"
+    },
+    {
+      "name": "Hưng Yên",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        65,
+        46,
+        62,
+        81,
+        125,
+        131,
+        134,
+        117,
+        109,
+        91,
+        83,
+        67
+      ],
+      "note": "Hưng Yên + Thái Bình"
+    },
+    {
+      "name": "Ninh Bình",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        64,
+        45,
+        61,
+        80,
+        124,
+        130,
+        133,
+        116,
+        108,
+        90,
+        82,
+        66
+      ],
+      "note": "Ninh Bình + Hà Nam + Nam Định"
+    },
+    {
+      "name": "Phú Thọ",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        63,
+        44,
+        60,
+        78,
+        120,
+        126,
+        129,
+        112,
+        105,
+        88,
+        80,
+        65
+      ],
+      "note": "Phú Thọ + Vĩnh Phúc + Hoà Bình"
+    },
+    {
+      "name": "Thái Nguyên",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        61,
+        43,
+        59,
+        77,
+        118,
+        124,
+        127,
+        110,
+        103,
+        86,
+        79,
+        63
+      ],
+      "note": "Thái Nguyên + Bắc Kạn"
+    },
+    {
+      "name": "Tuyên Quang",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        61,
+        43,
+        59,
+        77,
+        118,
+        124,
+        127,
+        110,
+        103,
+        86,
+        79,
+        63
+      ],
+      "note": "Tuyên Quang + Hà Giang"
+    },
+    {
+      "name": "Lào Cai",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        64,
+        45,
+        61,
+        80,
+        124,
+        130,
+        133,
+        116,
+        108,
+        90,
+        82,
+        66
+      ],
+      "note": "Lào Cai + Yên Bái"
+    },
+    {
+      "name": "Cao Bằng",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        63,
+        44,
+        60,
+        79,
+        121,
+        127,
+        130,
+        114,
+        106,
+        89,
+        81,
+        65
+      ],
+      "note": ""
+    },
+    {
+      "name": "Lạng Sơn",
+      "region": "Đông Bắc & ĐB Bắc Bộ",
+      "pvout": [
+        63,
+        44,
+        60,
+        79,
+        121,
+        127,
+        130,
+        114,
+        106,
+        89,
+        81,
+        65
+      ],
+      "note": ""
+    },
+    {
+      "name": "Điện Biên",
+      "region": "Tây Bắc",
+      "pvout": [
+        106,
+        111,
+        133,
+        139,
+        139,
+        111,
+        106,
+        106,
+        106,
+        106,
+        94,
+        94
+      ],
+      "note": ""
+    },
+    {
+      "name": "Lai Châu",
+      "region": "Tây Bắc",
+      "pvout": [
+        102,
+        107,
+        128,
+        134,
+        134,
+        107,
+        102,
+        102,
+        102,
+        102,
+        91,
+        91
+      ],
+      "note": ""
+    },
+    {
+      "name": "Sơn La",
+      "region": "Tây Bắc",
+      "pvout": [
+        102,
+        107,
+        128,
+        134,
+        134,
+        107,
+        102,
+        102,
+        102,
+        102,
+        91,
+        91
+      ],
+      "note": ""
+    },
+    {
+      "name": "Thanh Hóa",
+      "region": "Bắc Trung Bộ",
+      "pvout": [
+        70,
+        60,
+        85,
+        110,
+        150,
+        150,
+        155,
+        135,
+        115,
+        90,
+        70,
+        60
+      ],
+      "note": "Số liệu file R10"
+    },
+    {
+      "name": "Nghệ An",
+      "region": "Bắc Trung Bộ",
+      "pvout": [
+        64,
+        55,
+        78,
+        101,
+        138,
+        138,
+        143,
+        124,
+        106,
+        83,
+        64,
+        55
+      ],
+      "note": ""
+    },
+    {
+      "name": "Hà Tĩnh",
+      "region": "Bắc Trung Bộ",
+      "pvout": [
+        66,
+        57,
+        80,
+        104,
+        142,
+        142,
+        146,
+        127,
+        109,
+        85,
+        66,
+        57
+      ],
+      "note": ""
+    },
+    {
+      "name": "Quảng Trị",
+      "region": "Bắc Trung Bộ",
+      "pvout": [
+        70,
+        60,
+        85,
+        110,
+        150,
+        150,
+        155,
+        135,
+        115,
+        90,
+        70,
+        60
+      ],
+      "note": "Quảng Trị + Quảng Bình"
+    },
+    {
+      "name": "Huế",
+      "region": "Bắc Trung Bộ",
+      "pvout": [
+        72,
+        61,
+        87,
+        113,
+        154,
+        154,
+        159,
+        138,
+        118,
+        92,
+        72,
+        61
+      ],
+      "note": ""
+    },
+    {
+      "name": "Đà Nẵng",
+      "region": "Duyên hải Nam Trung Bộ",
+      "pvout": [
+        91,
+        104,
+        132,
+        141,
+        145,
+        136,
+        141,
+        132,
+        113,
+        95,
+        77,
+        73
+      ],
+      "note": "Đà Nẵng + Quảng Nam"
+    },
+    {
+      "name": "Quảng Ngãi",
+      "region": "Duyên hải Nam Trung Bộ",
+      "pvout": [
+        93,
+        107,
+        135,
+        145,
+        149,
+        140,
+        145,
+        135,
+        117,
+        98,
+        79,
+        75
+      ],
+      "note": "Quảng Ngãi + Kon Tum"
+    },
+    {
+      "name": "Gia Lai",
+      "region": "Duyên hải Nam Trung Bộ",
+      "pvout": [
+        97,
+        112,
+        141,
+        151,
+        156,
+        146,
+        151,
+        141,
+        122,
+        102,
+        83,
+        78
+      ],
+      "note": "Gia Lai + Bình Định"
+    },
+    {
+      "name": "Khánh Hòa",
+      "region": "Duyên hải Nam Trung Bộ",
+      "pvout": [
+        105,
+        121,
+        153,
+        163,
+        168,
+        158,
+        163,
+        153,
+        132,
+        111,
+        89,
+        84
+      ],
+      "note": "Khánh Hoà + Ninh Thuận"
+    },
+    {
+      "name": "Đắk Lắk",
+      "region": "Tây Nguyên",
+      "pvout": [
+        146,
+        146,
+        161,
+        146,
+        131,
+        107,
+        102,
+        97,
+        102,
+        112,
+        117,
+        131
+      ],
+      "note": "Đắk Lắk + Phú Yên"
+    },
+    {
+      "name": "Lâm Đồng",
+      "region": "Tây Nguyên",
+      "pvout": [
+        148,
+        148,
+        163,
+        148,
+        133,
+        109,
+        104,
+        99,
+        104,
+        114,
+        118,
+        133
+      ],
+      "note": "Lâm Đồng + Đắk Nông + Bình Thuận"
+    },
+    {
+      "name": "TP. Hồ Chí Minh",
+      "region": "Nam Bộ",
+      "pvout": [
+        126,
+        130,
+        149,
+        140,
+        121,
+        107,
+        112,
+        107,
+        102,
+        107,
+        107,
+        112
+      ],
+      "note": "TP.HCM + Bình Dương + Bà Rịa – Vũng Tàu"
+    },
+    {
+      "name": "Đồng Nai",
+      "region": "Nam Bộ",
+      "pvout": [
+        127,
+        131,
+        150,
+        141,
+        122,
+        108,
+        113,
+        108,
+        103,
+        108,
+        108,
+        113
+      ],
+      "note": "Đồng Nai + Bình Phước"
+    },
+    {
+      "name": "Tây Ninh",
+      "region": "Nam Bộ",
+      "pvout": [
+        130,
+        135,
+        154,
+        145,
+        125,
+        111,
+        116,
+        111,
+        106,
+        111,
+        111,
+        116
+      ],
+      "note": "Tây Ninh + Long An"
+    },
+    {
+      "name": "Vĩnh Long",
+      "region": "Nam Bộ",
+      "pvout": [
+        127,
+        131,
+        150,
+        141,
+        122,
+        108,
+        113,
+        108,
+        103,
+        108,
+        108,
+        113
+      ],
+      "note": "Vĩnh Long + Bến Tre + Trà Vinh"
+    },
+    {
+      "name": "Đồng Tháp",
+      "region": "Nam Bộ",
+      "pvout": [
+        127,
+        132,
+        151,
+        142,
+        123,
+        109,
+        113,
+        109,
+        104,
+        109,
+        109,
+        113
+      ],
+      "note": "Đồng Tháp + Tiền Giang"
+    },
+    {
+      "name": "An Giang",
+      "region": "Nam Bộ",
+      "pvout": [
+        129,
+        134,
+        153,
+        144,
+        124,
+        110,
+        115,
+        110,
+        105,
+        110,
+        110,
+        115
+      ],
+      "note": "An Giang + Kiên Giang"
+    },
+    {
+      "name": "Cần Thơ",
+      "region": "Nam Bộ",
+      "pvout": [
+        127,
+        131,
+        150,
+        141,
+        122,
+        108,
+        113,
+        108,
+        103,
+        108,
+        108,
+        113
+      ],
+      "note": "Cần Thơ + Sóc Trăng + Hậu Giang"
+    },
+    {
+      "name": "Cà Mau",
+      "region": "Nam Bộ",
+      "pvout": [
+        126,
+        130,
+        149,
+        140,
+        121,
+        107,
+        112,
+        107,
+        102,
+        107,
+        107,
+        112
+      ],
+      "note": "Cà Mau + Bạc Liêu"
+    }
+  ],
+  "seasonal": {
+    "Tây Bắc": [
+      0.8,
+      0.75,
+      0.8,
+      0.9,
+      1.15,
+      1.3,
+      1.35,
+      1.3,
+      1.1,
+      0.9,
+      0.8,
+      0.85
+    ],
+    "Đông Bắc & ĐB Bắc Bộ": [
+      0.8,
+      0.75,
+      0.8,
+      0.9,
+      1.15,
+      1.3,
+      1.35,
+      1.3,
+      1.1,
+      0.9,
+      0.8,
+      0.85
+    ],
+    "Bắc Trung Bộ": [
+      0.8,
+      0.75,
+      0.8,
+      0.9,
+      1.15,
+      1.3,
+      1.35,
+      1.3,
+      1.1,
+      0.9,
+      0.8,
+      0.85
+    ],
+    "Duyên hải Nam Trung Bộ": [
+      0.85,
+      0.85,
+      0.95,
+      1.05,
+      1.15,
+      1.15,
+      1.15,
+      1.1,
+      1,
+      0.95,
+      0.9,
+      0.8
+    ],
+    "Tây Nguyên": [
+      0.95,
+      0.95,
+      1.05,
+      1.1,
+      1.05,
+      1,
+      0.95,
+      0.95,
+      0.95,
+      1,
+      1,
+      1.05
+    ],
+    "Nam Bộ": [
+      0.95,
+      0.95,
+      1.1,
+      1.15,
+      1.1,
+      1,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      1
+    ]
+  },
+  "panels": [
+    {
+      "brand": "TCL",
+      "model": "HSM-ND66-GR620",
+      "wp": 620,
+      "eff": 0.23,
+      "tech": "N-type TOPCon",
+      "costWp": 1000
+    },
+    {
+      "brand": "TCL",
+      "model": "HSM-BD66-GR655",
+      "wp": 655,
+      "eff": 0.2425,
+      "tech": "Back Contact (BC)",
+      "costWp": 1000
+    },
+    {
+      "brand": "TCL",
+      "model": "HSM-GHF-NM645",
+      "wp": 645,
+      "eff": 0.2307,
+      "tech": "N-type",
+      "costWp": 1000
+    },
+    {
+      "brand": "TCL",
+      "model": "HSM-ND66-GK720",
+      "wp": 720,
+      "eff": 0.232,
+      "tech": "N-type TOPCon",
+      "costWp": 1000
+    }
+  ],
+  "inverters": [
+    {
+      "brand": "Deye",
+      "model": "SUN-5K-SG05LP1-EU-SM2-P",
+      "kw": 5,
+      "phase": "1 pha",
+      "pvmax": 6.5,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 5000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-6K-SG05LP1-EU-SM2-P",
+      "kw": 6,
+      "phase": "1 pha",
+      "pvmax": 7.8,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 6000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-8K-SG05LP1-EU-SM2-P",
+      "kw": 8,
+      "phase": "1 pha",
+      "pvmax": 10.4,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 8000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-12K-SG02LP1-EU-AM3",
+      "kw": 12,
+      "phase": "1 pha",
+      "pvmax": 15.6,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 12000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-8K-SG05LP3-EU-SM2",
+      "kw": 8,
+      "phase": "3 pha",
+      "pvmax": 16,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 8000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-10K-SG05LP3-EU-SM2",
+      "kw": 10,
+      "phase": "3 pha",
+      "pvmax": 20,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 10000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-12K-SG05LP3-EU-SM2",
+      "kw": 12,
+      "phase": "3 pha",
+      "pvmax": 24,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 12000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-16K-SG05LP3-EU-SM2",
+      "kw": 16,
+      "phase": "3 pha",
+      "pvmax": 32,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 16000000
+    },
+    {
+      "brand": "Deye",
+      "model": "SUN-20K-SG05LP3-EU-SM2",
+      "kw": 20,
+      "phase": "3 pha",
+      "pvmax": 40,
+      "type": "LV",
+      "warranty": 5,
+      "cost": 20000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG6RL",
+      "kw": 6,
+      "phase": "1 pha",
+      "pvmax": 12,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 6000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG8RL",
+      "kw": 8,
+      "phase": "1 pha",
+      "pvmax": 16,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 8000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG10RL",
+      "kw": 10,
+      "phase": "1 pha",
+      "pvmax": 20,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 10000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG12RL",
+      "kw": 12,
+      "phase": "1 pha",
+      "pvmax": 24,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 12000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG10TL",
+      "kw": 10,
+      "phase": "3 pha",
+      "pvmax": 16,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 10000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG12TL",
+      "kw": 12,
+      "phase": "3 pha",
+      "pvmax": 19.2,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 12000000
+    },
+    {
+      "brand": "Sungrow",
+      "model": "MG15TL",
+      "kw": 15,
+      "phase": "3 pha",
+      "pvmax": 24,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 15000000
+    }
+  ],
+  "batteries": [
+    {
+      "brand": "Valley",
+      "model": "LV 51,2V-314Ah (nhập đúng model)",
+      "kwh": 16.07,
+      "usable": 14.4,
+      "type": "LV",
+      "warranty": 10,
+      "cost": 10000000
+    }
+  ],
+  "misc": {
+    "Dây AC 1 pha": 100000,
+    "Dây AC 3 pha": 100000,
+    "Dây DC 4mm 1500V": 100000,
+    "Dây tín hiệu + bọc 1,1mm": 100000,
+    "Giắc MC4 1500VDC": 100000,
+    "Vật tư phụ": 100000,
+    "Tủ điện hybrid 1 pha": 100000,
+    "Tủ điện hybrid 3 pha": 100000,
+    "Rail mini": 100000,
+    "Kẹp giữa": 100000,
+    "Kẹp biên": 100000,
+    "Giàn khung thép (mái bê tông/ngói)": 100000,
+    "Vận chuyển, lắp đặt, cài đặt giám sát": 100000
+  },
+  "roofs": {
+    "ton": {
+      "label": "Mái tôn",
+      "detail": "Rail nhôm kẹp trực tiếp lên sóng tôn",
+      "costPerKwp": 0,
+      "m2PerKwp": 6
+    },
+    "ngoi": {
+      "label": "Mái ngói",
+      "detail": "Bát inox 304 móc dưới viên ngói",
+      "costPerKwp": 100000,
+      "m2PerKwp": 6
+    },
+    "betong": {
+      "label": "Mái bằng bê tông",
+      "detail": "Khung thép mạ kẽm, tấm pin đặt nghiêng",
+      "costPerKwp": 200000,
+      "m2PerKwp": 7
+    },
+    "pergola": {
+      "label": "Giàn pergola sân thượng",
+      "detail": "Khung thép làm mái che, tấm pin làm mái",
+      "costPerKwp": 300000,
+      "m2PerKwp": 6
+    }
+  },
+  "equipment": {
+    "standard": {
+      "label": "Tiêu chuẩn",
+      "detail": "Biến tần Deye – bảo hành 5 năm",
+      "battery": "LV 51,2V-314Ah (nhập đúng model)",
+      "inverters": {
+        "1 pha": [
+          "SUN-5K-SG05LP1-EU-SM2-P",
+          "SUN-6K-SG05LP1-EU-SM2-P",
+          "SUN-8K-SG05LP1-EU-SM2-P",
+          "SUN-12K-SG02LP1-EU-AM3"
+        ],
+        "3 pha": [
+          "SUN-8K-SG05LP3-EU-SM2",
+          "SUN-10K-SG05LP3-EU-SM2",
+          "SUN-12K-SG05LP3-EU-SM2",
+          "SUN-16K-SG05LP3-EU-SM2",
+          "SUN-20K-SG05LP3-EU-SM2"
+        ]
+      }
+    },
+    "premium": {
+      "label": "Cao cấp",
+      "detail": "Biến tần Sungrow – bảo hành 10 năm",
+      "battery": "LV 51,2V-314Ah (nhập đúng model)",
+      "inverters": {
+        "1 pha": [
+          "MG6RL",
+          "MG8RL",
+          "MG10RL",
+          "MG12RL"
+        ],
+        "3 pha": [
+          "MG10TL",
+          "MG12TL",
+          "MG15TL"
+        ]
+      }
+    }
+  },
+  "sizing": {
+    "panel": "HSM-ND66-GR620",
+    "kwhPerKwp": 85,
+    "minPanels": 6,
+    "maxKwp1Phase": 12,
+    "maxDcAc": 1.3
+  },
+  "bill": {
+    "min": 1500000,
+    "max": 10000000,
+    "step": 500000,
+    "default": 3000000
+  },
+  "priceBand": 0.05,
+  "_note": "SỐ LIỆU GIẢ để chạy thử, không phải giá thị trường. Số thật đặt ở config/calculator.defaults.json (không đưa lên git) hoặc sửa tại /admin/bang-gia."
+}

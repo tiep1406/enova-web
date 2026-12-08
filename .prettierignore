@@ -1,0 +1,18 @@
+# Mã sinh tự động
+src/migrations/
+src/payload-types.ts
+src/app/(payload)/cms/importMap.js
+next-env.d.ts
+package-lock.json
+
+# Dữ liệu và tài nguyên giao diện
+public/
+seed/
+config/
+src/site/templates/
+src/site/content/
+src/app/(admin)/tailadmin.css
+src/app/(payload)/
+
+.next/
+/media/

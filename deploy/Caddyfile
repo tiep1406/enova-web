@@ -1,0 +1,29 @@
+(site) {
+	encode zstd gzip
+	header {
+		# Tên miền chạy thử: chặn Google lập chỉ mục. XÓA dòng này khi chạy tên miền chính thức.
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=86400"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy web:3000 {
+		# Ghi đè để khách không giả được địa chỉ IP (dùng cho chống spam và đếm khách).
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+www.{$DOMAIN} {
+	import site
+}
+
+# Tên miền miễn phí để chạy thử (đặt PREVIEW_DOMAIN trong .env).
+{$PREVIEW_DOMAIN:preview.localhost} {
+	import site
+}
+
+{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
+}

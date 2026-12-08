@@ -1,0 +1,12 @@
+node_modules/
+.next/
+/media/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Số liệu thật của công cụ ước tính (giá nhập, hệ số lời)
+config/calculator.defaults.json
