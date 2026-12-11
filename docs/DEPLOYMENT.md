@@ -1,4 +1,6 @@
-# Triển khai
+# Triển khai bằng Docker (Linux)
+
+> Máy chủ **Windows Server** (không dùng Docker): xem [DEPLOYMENT-WINDOWS.md](DEPLOYMENT-WINDOWS.md).
 
 Cấu hình sẵn cho một máy chủ Linux chạy Docker: ứng dụng, PostgreSQL và Caddy (HTTPS tự động).
 

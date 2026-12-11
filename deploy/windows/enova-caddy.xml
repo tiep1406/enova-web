@@ -1,0 +1,25 @@
+<!-- Mẫu dịch vụ Windows cho Caddy (HTTPS, reverse proxy). setup-server.ps1 thay các giá trị @@...@@ rồi cài đặt. -->
+<service>
+  <id>enova-caddy</id>
+  <name>ENOVA Caddy (HTTPS)</name>
+  <description>Reverse proxy và chứng chỉ HTTPS tự động cho website ENOVA.</description>
+
+  <executable>@@ROOT@@\caddy\caddy.exe</executable>
+  <arguments>run --config "@@ROOT@@\caddy\Caddyfile" --adapter caddyfile</arguments>
+  <workingdirectory>@@ROOT@@\caddy</workingdirectory>
+  <!-- Nơi Caddy lưu chứng chỉ; đặt rõ vì tài khoản dịch vụ không có thư mục hồ sơ người dùng. -->
+  <env name="XDG_DATA_HOME" value="@@ROOT@@\caddy\data" />
+  <env name="XDG_CONFIG_HOME" value="@@ROOT@@\caddy\config" />
+
+  <startmode>Automatic</startmode>
+  <stoptimeout>15 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <resetfailure>1 hour</resetfailure>
+
+  <logpath>@@ROOT@@\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

@@ -1,0 +1,67 @@
+name: Deploy (Windows Server)
+
+# Chạy khi gắn thẻ phiên bản (git tag v1.2.3 && git push --tags) hoặc bấm chạy tay.
+# Triển khai chạy trên máy chủ production qua GitHub Actions runner tự cài (xem docs/DEPLOYMENT-WINDOWS.md).
+# Job deploy dùng environment "production": bật "Required reviewers" ở Settings → Environments để có người duyệt trước khi chạy.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Thẻ hoặc nhánh cần triển khai
+        required: true
+        default: main
+
+# Không bao giờ chạy hai lần triển khai cùng lúc.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DEPLOY_REF: ${{ inputs.ref || github.ref }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_REF }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  deploy:
+    needs: verify
+    runs-on: [self-hosted, windows, enova-prod]
+    environment: production
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_REF }}
+          fetch-depth: 0
+          clean: true
+
+      - name: Triển khai
+        shell: powershell
+        env:
+          ENOVA_ROOT: ${{ vars.ENOVA_ROOT || 'C:\enova' }}
+        run: |
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File deploy\windows\deploy.ps1 -SourceDir "$env:GITHUB_WORKSPACE" -Root "$env:ENOVA_ROOT"
+          exit $LASTEXITCODE
+
+      - name: Kiểm tra sau triển khai
+        shell: powershell
+        env:
+          ENOVA_ROOT: ${{ vars.ENOVA_ROOT || 'C:\enova' }}
+        run: |
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File deploy\windows\verify.ps1 -Root "$env:ENOVA_ROOT"
+          exit $LASTEXITCODE

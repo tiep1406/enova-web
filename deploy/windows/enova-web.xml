@@ -1,0 +1,29 @@
+<!-- Mẫu dịch vụ Windows cho website (WinSW 2.x). setup-server.ps1 thay các giá trị @@...@@ rồi cài đặt. -->
+<service>
+  <id>enova-web</id>
+  <name>ENOVA Web</name>
+  <description>Website và trang quản trị ENOVA (Next.js, Payload CMS).</description>
+
+  <executable>@@NODE@@</executable>
+  <arguments>node_modules\next\dist\bin\next start -H @@HOST@@ -p @@PORT@@</arguments>
+  <!-- "current" là liên kết tới bản phát hành đang chạy, deploy.ps1 đổi liên kết này khi cập nhật. -->
+  <workingdirectory>@@ROOT@@\current</workingdirectory>
+  <env name="NODE_ENV" value="production" />
+  <env name="NEXT_TELEMETRY_DISABLED" value="1" />
+  <!-- Giới hạn bộ nhớ của Node để không chiếm hết RAM của các dự án khác trên máy. -->
+  <env name="NODE_OPTIONS" value="--max-old-space-size=1536" />
+
+  <startmode>Automatic</startmode>
+  @@DEPEND@@
+  <stoptimeout>30 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <onfailure action="restart" delay="60 sec" />
+  <resetfailure>1 hour</resetfailure>
+
+  <logpath>@@ROOT@@\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

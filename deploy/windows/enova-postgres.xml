@@ -1,0 +1,24 @@
+<!-- Mẫu dịch vụ Windows cho PostgreSQL RIÊNG của ENOVA (WinSW 2.x). Chỉ cài khi chọn "PostgreSQL riêng" lúc cài đặt. -->
+<service>
+  <id>enova-postgres</id>
+  <name>ENOVA PostgreSQL</name>
+  <description>Cơ sở dữ liệu riêng của ENOVA (chỉ nghe 127.0.0.1, độc lập với PostgreSQL khác trên máy).</description>
+
+  <executable>@@ROOT@@\runtime\pgsql\bin\postgres.exe</executable>
+  <arguments>-D "@@ROOT@@\pgdata"</arguments>
+  <!-- Dừng êm bằng pg_ctl để PostgreSQL ghi dữ liệu xuống đĩa, không bị kill đột ngột. -->
+  <stopexecutable>@@ROOT@@\runtime\pgsql\bin\pg_ctl.exe</stopexecutable>
+  <stoparguments>stop -D "@@ROOT@@\pgdata" -m fast -w</stoparguments>
+  <stoptimeout>60 sec</stoptimeout>
+
+  <startmode>Automatic</startmode>
+  <onfailure action="restart" delay="10 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <resetfailure>1 hour</resetfailure>
+
+  <logpath>@@ROOT@@\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

@@ -38,6 +38,10 @@ docker compose exec web node_modules/.bin/payload run src/seed/import-catalog.ts
 
 Lệnh này tải ảnh từ Internet nên mất vài phút.
 
+## Cài trên Windows Server (không dùng Docker)
+
+Bấm đúp **`install.bat`** ở thư mục gốc. Bộ cài tự chuẩn bị Node.js và PostgreSQL **riêng** trong `C:\enova`, tự chọn cổng trống, không sửa PATH, IIS hay dịch vụ nào đang chạy trên máy, nên an toàn khi máy đang chạy các dự án khác. Gỡ bằng `uninstall.bat`. Chi tiết, CI/CD và vận hành: [docs/DEPLOYMENT-WINDOWS.md](docs/DEPLOYMENT-WINDOWS.md).
+
 ## Phát triển
 
 Yêu cầu thêm Node.js 24.
@@ -85,7 +89,7 @@ src/
 └── seed/        Nạp dữ liệu
 ```
 
-Chi tiết thiết kế: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Triển khai: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · Quy ước viết mã: [CONTRIBUTING.md](CONTRIBUTING.md)
+Chi tiết thiết kế: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Triển khai: [Windows Server](docs/DEPLOYMENT-WINDOWS.md), [Docker/Linux](docs/DEPLOYMENT.md) · Quy ước viết mã: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Thành phần bên thứ ba
 

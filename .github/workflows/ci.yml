@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 jobs:
@@ -19,6 +19,29 @@ jobs:
       - run: npm run format:check
       - run: npm test
 
+  # Cùng hệ điều hành với máy chủ triển khai (Windows Server 2022): phát hiện sớm lỗi chỉ xảy ra trên Windows.
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Kiểm tra cú pháp script triển khai
+        shell: powershell
+        run: |
+          $failed = 0
+          foreach ($file in Get-ChildItem deploy/windows -Filter *.ps1) {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$errors)
+            foreach ($e in $errors) { Write-Host "$($file.Name):$($e.Extent.StartLineNumber): $($e.Message)"; $failed++ }
+          }
+          if ($failed) { exit 1 }
+
+  # Docker vẫn dùng cho môi trường phát triển (docker compose up).
   image:
     runs-on: ubuntu-latest
     needs: check

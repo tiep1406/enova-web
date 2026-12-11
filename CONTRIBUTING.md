@@ -35,6 +35,15 @@ npm run payload -- generate:types
 
 Đọc lại tệp migration trước khi commit: nếu migration xóa cột đang có dữ liệu, phải thêm bước chuyển dữ liệu trước đó. Không sửa migration đã chạy trên máy chủ.
 
+## Script triển khai Windows
+
+Các tệp `deploy/windows/*.ps1` chạy trên Windows PowerShell 5.1 (có sẵn trên Windows Server 2022), nên:
+
+- Lưu UTF-8 **có BOM** (không có BOM thì tiếng Việt trong thông báo bị lỗi font).
+- Không viết cú pháp của PowerShell 7 (`&&`, `?:`, `??`).
+- Không truyền chuỗi chứa dấu ngoặc kép cho chương trình ngoài: PowerShell 5.1 làm mất chúng.
+- Kiểm tra cú pháp: CI job `windows` làm việc này; thử thật bằng `deploy.ps1 -NoService`.
+
 ## Đổi CSS của website
 
 Tăng số `?v=` tương ứng trong `src/site/config.ts` để trình duyệt tải bản mới.
